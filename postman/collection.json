@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Document Intelligence Service",
+    "description": "AI-powered document upload, classification, and semantic search API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "document_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Upload Document",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  const body = pm.response.json();",
+              "  pm.collectionVariables.set('document_id', body.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/documents",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Patient Report - Sample\",\n  \"category\": null,\n  \"description\": \"Sample upload for demo\",\n  \"content\": \"Patient diagnosed with type 2 diabetes and hypertension. Blood glucose levels elevated. Prescribed metformin 500mg twice daily.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Document by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/documents/{{document_id}}"
+      }
+    },
+    {
+      "name": "Update Document Metadata",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/documents/{{document_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category\": \"Chronic Care\",\n  \"description\": \"Updated during demo\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List Documents (paginated)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/documents?page=1&page_size=10",
+          "host": ["{{base_url}}"],
+          "path": ["documents"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "page_size", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Semantic Search",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/documents/search",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Patient diagnosed with diabetes and hypertension\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Related Documents",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/documents/{{document_id}}/related"
+      }
+    },
+    {
+      "name": "Delete Document",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/documents/{{document_id}}"
+      }
+    },
+    {
+      "name": "Error Case - Empty Content (422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/documents",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Empty Doc\",\n  \"content\": \"   \"\n}"
+        }
+      }
+    },
+    {
+      "name": "Error Case - Document Not Found (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/documents/nonexistent-id"
+      }
+    },
+    {
+      "name": "Error Case - Blank Search Query (422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/documents/search",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"   \"\n}"
+        }
+      }
+    }
+  ]
+}

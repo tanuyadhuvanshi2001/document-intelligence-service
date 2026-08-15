@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Patient Report - Ramesh Kumar",
+    "content": "Patient presents with type 2 diabetes mellitus and hypertension. Fasting blood glucose measured at 190 mg/dl. Blood pressure 150/95. Prescribed metformin 500mg twice daily and amlodipine 5mg once daily. Advised dietary changes and follow-up in 4 weeks."
+  },
+  {
+    "title": "Lab Result - Priya Sharma",
+    "content": "Complete blood count and metabolic panel performed. HbA1c measured at 8.2%, indicating poor glycemic control. Glucose 210 mg/dl. Cholesterol within normal limits. Recommend endocrinology referral and diabetes management plan."
+  },
+  {
+    "title": "Chest X-Ray Report - Anil Verma",
+    "content": "Chest x-ray performed for persistent cough. No acute cardiopulmonary abnormality identified. Lung fields clear bilaterally. Heart size within normal limits. No evidence of consolidation or effusion."
+  },
+  {
+    "title": "Prescription - Sunita Devi",
+    "content": "Prescribed amoxicillin 500mg three times daily for 7 days for bacterial throat infection. Paracetamol 650mg as needed for fever. Advised rest and adequate hydration. Follow up if symptoms persist beyond one week."
+  },
+  {
+    "title": "Discharge Summary - Vikram Singh",
+    "content": "Patient admitted for acute appendicitis, underwent laparoscopic appendectomy. Post-operative recovery uneventful. Discharged on day 3 in stable condition. Advised wound care, avoid heavy lifting for 2 weeks, follow up with surgeon in 10 days."
+  },
+  {
+    "title": "MRI Report - Meera Iyer",
+    "content": "MRI of the lumbar spine shows mild disc bulge at L4-L5 with no significant nerve root compression. No fracture or malalignment noted. Findings consistent with mild degenerative disc disease. Conservative management recommended."
+  },
+  {
+    "title": "Diagnosis Note - Arjun Nair",
+    "content": "Patient diagnosed with seasonal allergic rhinitis. Symptoms include nasal congestion, sneezing, and watery eyes for the past two weeks. Prescribed antihistamines and nasal corticosteroid spray. No signs of secondary infection."
+  },
+  {
+    "title": "Lab Result - Rohan Mehta",
+    "content": "Thyroid function test performed. TSH elevated at 8.5 mIU/L, suggestive of hypothyroidism. Free T4 within low-normal range. Recommend starting levothyroxine and repeat testing in 6 weeks to assess response."
+  }
+]

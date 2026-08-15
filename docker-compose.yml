@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./documents.db
+      - CHROMA_PERSIST_DIR=./chroma_store
+      - LOG_LEVEL=INFO
